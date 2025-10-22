@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iniciar sesión — Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg1:#0f172a;
+            --bg2:#071133;
+            --accent1:#7c3aed;
+            --accent2:#06b6d4;
+            --glass: rgba(255,255,255,0.06);
+            --glass-2: rgba(255,255,255,0.04);
+            --text: #e6eef8;
+            --muted: #a8b3c7;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --radius: 14px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            background: radial-gradient(1000px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                                    radial-gradient(800px 500px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                                    linear-gradient(180deg,var(--bg1),var(--bg2));
+            color:var(--text);
+            -webkit-font-smoothing:antialiased;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:32px;
+        }
+
+        .container{
+            width:100%;
+            max-width:960px;
+            display:grid;
+            grid-template-columns:1fr 420px;
+            gap:32px;
+            align-items:center;
+        }
+
+        /* Decorative panel */
+        .panel{
+            padding:32px;
+            border-radius:var(--radius);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.03);
+            color:var(--text);
+        }
+        .panel h2{margin:0 0 8px 0;font-weight:700}
+        .panel p{margin:0;color:var(--muted)}
+        .features{margin-top:20px;display:grid;gap:12px}
+        .feature{
+            display:flex;gap:12px;align-items:flex-start;
+            background:linear-gradient(180deg,var(--glass),var(--glass-2));
+            padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);
+        }
+        .feature svg{flex-shrink:0;margin-top:2px;opacity:0.95}
+        .feature strong{display:block;font-size:14px}
+        .feature span{font-size:13px;color:var(--muted)}
+
+        /* Card (form) */
+        .card{
+            padding:28px;
+            border-radius:18px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            box-shadow: 0 12px 40px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            backdrop-filter: blur(8px);
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+            animation: floatIn 600ms cubic-bezier(.2,.9,.3,1);
+        }
+        @keyframes floatIn{
+            from{transform:translateY(12px);opacity:0}
+            to{transform:none;opacity:1}
+        }
+
+        .logo{
+            display:flex;
+            gap:12px;
+            align-items:center;
+        }
+        .logo .mark{
+            width:44px;height:44px;border-radius:10px;
+            background:linear-gradient(135deg,var(--accent1),var(--accent2));
+            display:grid;place-items:center;font-weight:700;color:#fff;
+            box-shadow: 0 6px 18px rgba(12,10,50,0.45);
+        }
+        .logo h1{font-size:16px;margin:0}
+        .logo p{margin:0;font-size:13px;color:var(--muted)}
+
+        form{display:flex;flex-direction:column;gap:12px}
+        label{font-size:13px;color:var(--muted)}
+        .input{
+            position:relative;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+            border-radius:12px;padding:12px 14px;
+            border:1px solid rgba(255,255,255,0.03);
+            transition:box-shadow .18s, transform .12s;
+        }
+        .input:focus-within{
+            box-shadow: 0 6px 28px rgba(12,10,50,0.35);
+            transform:translateY(-2px);
+            border-color: rgba(124,58,237,0.6);
+        }
+        .input input{
+            flex:1;background:transparent;border:0;color:var(--text);
+            outline:0;font-size:15px;font-weight:500;
+        }
+        .input svg{opacity:0.9}
+        .actions{
+            display:flex;align-items:center;justify-content:space-between;
+            gap:12px;margin-top:6px;
+        }
+        .checkbox{
+            display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+        }
+        .link{
+            color:var(--muted);text-decoration:none;font-size:13px;
+        }
+        .btn{
+            display:inline-flex;align-items:center;justify-content:center;
+            gap:10px;padding:12px 16px;border-radius:12px;border:0;
+            cursor:pointer;font-weight:600;font-size:15px;color:#fff;
+            background:linear-gradient(90deg,var(--accent1),var(--accent2));
+            box-shadow: 0 8px 26px rgba(12,10,50,0.45);
+            transition:transform .12s, box-shadow .12s, opacity .12s;
+        }
+        .btn:active{transform:translateY(1px)}
+        .btn[aria-disabled="true"]{opacity:0.6;cursor:not-allowed}
+
+        .alt{
+            display:flex;align-items:center;gap:12px;justify-content:center;margin-top:8px;color:var(--muted);
+            font-size:13px;
+        }
+        .socials{display:flex;gap:10px}
+        .socials button{
+            border:0;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;color:var(--text);
+            display:inline-flex;align-items:center;gap:8px;font-weight:600;
+            border:1px solid rgba(255,255,255,0.02)
+        }
+
+        .footer-note{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
+
+        /* Responsive */
+        @media (max-width:880px){
+            .container{grid-template-columns:1fr;max-width:540px}
+            .panel{order:2}
+        }
+
+        /* Home screen (estilo negro tipo Roblox) */
+        .home-screen{
+            position:fixed;
+            inset:0;
+            background:#050506; /* fondo negro profundo */
+            color:#e6e6e6;
+            display:none;
+            flex-direction:column;
+            z-index:60;
+            font-family:"Poppins",sans-serif;
+        }
+        .home-screen.visible{display:flex}
+        .home-top{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:14px 20px;
+            border-bottom:1px solid rgba(255,255,255,0.04);
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+        }
+        .brand{display:flex;align-items:center;gap:12px}
+        .brand .mark{
+            width:36px;height:36px;border-radius:6px;background:#111;
+            display:grid;place-items:center;color:#ff3b30;font-weight:800;font-size:14px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+        }
+        .nav-actions{display:flex;gap:10px;align-items:center}
+        .search{
+            background:#0b0b0b;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:8px;color:var(--muted);
+        }
+        .btn-logout{
+            background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff;padding:8px 12px;border-radius:8px;cursor:pointer;
+        }
+        .home-main{padding:18px;display:flex;gap:18px;flex:1;overflow:auto}
+        .sidebar{width:220px;padding:12px;border-right:1px solid rgba(255,255,255,0.03)}
+        .sidebar h3{margin:0 0 10px 0;font-size:14px;color:var(--muted)}
+        .menu-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+        .menu-item:hover{background:rgba(255,255,255,0.02);color:#fff}
+        .content{flex:1;padding:12px}
+        .hero{
+            background:linear-gradient(90deg,#0a0a0a,#0f0f0f);
+            padding:16px;border-radius:12px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;
+        }
+        .hero h2{margin:0;font-size:18px}
+        .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+        .game-card{
+            background:#0d0d0d;border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+            display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:transform .12s, box-shadow .12s;
+        }
+        .game-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+        .thumb{height:100px;border-radius:8px;background:linear-gradient(180deg,#141414,#0b0b0b);display:flex;align-items:center;justify-content:center;color:#cfcfcf;font-weight:700}
+        .game-title{font-size:14px;color:#fff;margin:0}
+        .game-meta{font-size:12px;color:var(--muted)}
+        .badge-red{background:#ff3b30;color:#fff;padding:6px 8px;border-radius:8px;font-weight:700;font-size:12px}
+        /* simple scrollbar */
+        .home-main::-webkit-scrollbar{height:8px;width:8px}
+        .home-main::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:8px}
+    </style>
+</head>
+<body>
+    <main class="container" role="main">
+        <section class="panel" aria-hidden="false">
+            <h2>Bienvenido de nuevo</h2>
+            <p>Accede a tu cuenta de manera segura y rápida. Mantén tus datos protegidos.</p>
+
+            <div class="features" aria-hidden="true">
+                <div class="feature">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 1v22" stroke="white" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M4 7c3.333-3 8-3 12 0" stroke="white" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <strong>Seguridad moderna</strong>
+                        <span>Autenticación con estándares actuales y cifrado.</span>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 12h18" stroke="white" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M12 3v18" stroke="white" stroke-opacity="0.9" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <div>
+                        <strong>Interfaz limpia</strong>
+                        <span>Diseño minimalista pensado para la productividad.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="card" aria-labelledby="loginTitle">
+            <div class="logo">
+                <div class="mark" aria-hidden="true">LP</div>
+                <div>
+                    <h1 id="loginTitle">Inicia sesión</h1>
+                    <p>Introduce tus credenciales para continuar</p>
+                </div>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div>
+                    <label for="email">Correo electrónico</label>
+                    <div class="input">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 7.5l9 6 9-6" stroke="white" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+                        </svg>
+                        <input id="email" name="email" type="email" placeholder="tucorreo@ejemplo.com" required autocomplete="username" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password">Contraseña</label>
+                    <div class="input">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 11V9a5 5 0 10-10 0v2" stroke="white" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="4" y="11" width="16" height="9" rx="2.5" stroke="white" stroke-opacity="0.05" stroke-width="1"/>
+                        </svg>
+                        <input id="password" name="password" type="password" placeholder="••••••••" required autocomplete="current-password" minlength="6" />
+                        <button type="button" id="togglePwd" aria-pressed="false" title="Mostrar contraseña" style="background:none;border:0;color:inherit;padding:6px;display:inline-flex;align-items:center;">
+                            <svg id="eye" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="white" stroke-opacity="0.9" stroke-width="1.2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <label class="checkbox"><input type="checkbox" id="remember" name="remember" /> Recordarme</label>
+                    <a class="link" href="#" id="forgot">¿Olvidaste la contraseña?</a>
+                </div>
+
+                <div>
+                    <button class="btn" id="submitBtn" type="submit" aria-disabled="false">
+                        Entrar
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="opacity:0.95" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 12h14" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 6l6 6-6 6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="alt" style="margin-top:12px">
+                        <span>o entra con</span>
+                        <div class="socials" role="group" aria-label="Iniciar sesión con">
+                            <button type="button" title="Iniciar con Google">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4c-.2 1.2-.9 2.3-1.9 3l3 2.2c1.7-1.6 2.7-3.9 2.7-6.8z" fill="#4285F4"/>
+                                    <path d="M12 22c2.6 0 4.8-.9 6.4-2.4l-3-2.2c-.8.6-1.8.9-3.4.9-2.6 0-4.8-1.7-5.6-4.1l-3 .2C4 18.6 7.7 22 12 22z" fill="#34A853"/>
+                                    <path d="M6.4 13.3c-.2-.6-.3-1.2-.3-1.8s.1-1.2.3-1.8l-3-.2C2.1 9.7 2 10.8 2 12s.1 2.3.4 3.5l3-2.2z" fill="#FBBC05"/>
+                                    <path d="M12 6.5c1.4 0 2.7.5 3.7 1.5l2.7-2.7C16.8 3.8 14.6 3 12 3 7.7 3 4 6.4 3.4 10.8l3-.2C7.2 8.2 9.4 6.5 12 6.5z" fill="#EA4335"/>
+                                </svg>
+                                Google
+                            </button>
+
+                            <button type="button" title="Iniciar con GitHub">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.4 2.9 8.1 6.9 9.4.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1-1.4-1-1.4-.8-.6.1-.6.1-.6.9.1 1.4.9 1.4.9.8 1.4 2.2 1 2.7.8.1-.6.3-1 .6-1.3-2.2-.3-4.5-1.2-4.5-5.3 0-1.2.4-2.1 1.1-2.9-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 015.3 0c2-.1 2.9-1.1 2.9-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.7 1.1 2.9 0 4.1-2.3 5-4.5 5.3.3.3.6.8.6 1.6v2.4c0 .3.2.7.7.5 4-1.3 6.9-5 6.9-9.4C22 6.6 17.5 2 12 2z" fill="white" fill-opacity="0.95"/>
+                                </svg>
+                                GitHub
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="footer-note">¿No tienes cuenta? <a class="link" href="#">Regístrate</a></p>
+            </form>
+        </aside>
+    </main>
+
+    <!-- Pantalla de inicio estilo negro (oculta por defecto) -->
+    <div id="home" class="home-screen" aria-hidden="true">
+        <div class="home-top">
+            <div class="brand">
+                <div class="mark" aria-hidden="true">LP</div>
+                <div>
+                    <strong style="font-size:15px">LP Home</strong><br>
+                    <small style="color:var(--muted)">Bienvenido</small>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <input class="search" placeholder="Buscar juegos..." aria-label="Buscar juegos" />
+                <button class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+            </div>
+        </div>
+
+        <div class="home-main">
+            <aside class="sidebar" aria-hidden="false">
+                <h3>Explorar</h3>
+                <div class="menu-item">Inicio</div>
+                <div class="menu-item">Tendencias</div>
+                <div class="menu-item">Favoritos</div>
+                <div class="menu-item">Biblioteca</div>
+            </aside>
+
+            <section class="content" role="region" aria-label="Contenido principal">
+                <div class="hero" role="banner">
+                    <div>
+                        <h2>Descubre nuevas experiencias</h2>
+                        <p style="color:var(--muted);margin:6px 0 0 0">Juega, crea y comparte con la comunidad.</p>
+                    </div>
+                    <div class="badge-red">Conectado</div>
+                </div>
+
+                <h3 style="margin:8px 0 12px 0;color:var(--muted)">Recomendados para ti</h3>
+                <div class="games-grid" id="gamesGrid">
+                    <article class="game-card" tabindex="0" role="article">
+                        <div class="thumb">Juego 1</div>
+                        <p class="game-title">Aventura espacial</p>
+                        <span class="game-meta">1.2k jugadores · Acción</span>
+                    </article>
+
+                    <article class="game-card" tabindex="0" role="article">
+                        <div class="thumb">Juego 2</div>
+                        <p class="game-title">Conquista el castillo</p>
+                        <span class="game-meta">890 jugadores · Estrategia</span>
+                    </article>
+
+                    <article class="game-card" tabindex="0" role="article">
+                        <div class="thumb">Juego 3</div>
+                        <p class="game-title">Carrera Radical</p>
+                        <span class="game-meta">2.4k jugadores · Carreras</span>
+                    </article>
+
+                    <article class="game-card" tabindex="0" role="article">
+                        <div class="thumb">Juego 4</div>
+                        <p class="game-title">Mundo creativo</p>
+                        <span class="game-meta">3.5k jugadores · Creativo</span>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Password toggle
+        (function(){
+            const pwd = document.getElementById('password');
+            const toggle = document.getElementById('togglePwd');
+            const eye = document.getElementById('eye');
+
+            toggle.addEventListener('click', () => {
+                const showing = pwd.type === 'text';
+                pwd.type = showing ? 'password' : 'text';
+                toggle.setAttribute('aria-pressed', String(!showing));
+                toggle.title = showing ? 'Mostrar contraseña' : 'Ocultar contraseña';
+                eye.innerHTML = showing
+                    ? '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="white" stroke-opacity="0.9" stroke-width="1.2"/>'
+                    : '<path d="M17.94 17.94A10.92 10.92 0 0112 19c-6 0-10-7-10-7a20.92 20.92 0 013.26-3.74" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 1l22 22" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round"/>'
+            });
+
+            // Home screen controls
+            const home = document.getElementById('home');
+            const container = document.querySelector('main.container');
+            const logoutBtn = document.getElementById('logoutBtn');
+            function showHome(){
+                container.style.display = 'none';
+                home.classList.add('visible');
+                home.setAttribute('aria-hidden','false');
+                // pequeño efecto
+                home.animate([{opacity:0},{opacity:1}],{duration:360,easing:'ease-out'});
+            }
+            function hideHome(){
+                home.classList.remove('visible');
+                home.setAttribute('aria-hidden','true');
+                container.style.display = '';
+                // limpiar formulario
+                document.getElementById('loginForm').reset();
+            }
+            logoutBtn.addEventListener('click', hideHome);
+
+            // Basic form handling (demo)
+            const form = document.getElementById('loginForm');
+            const submit = document.getElementById('submitBtn');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!form.checkValidity()) {
+                    submit.animate([{transform:'translateY(-2px)'},{transform:'translateY(0)'}],{duration:180});
+                    return;
+                }
+                submit.setAttribute('aria-disabled','true');
+                submit.innerHTML = 'Validando...';
+                // Simula petición y muestra pantalla de inicio al "exito"
+                setTimeout(() => {
+                    submit.innerHTML = '¡Bienvenido!';
+                    submit.style.background = 'linear-gradient(90deg,#11998e,#38ef7d)';
+                    setTimeout(() => {
+                        // mostrar interfaz de inicio
+                        showHome();
+                        // restablecer botón (estado)
+                        submit.setAttribute('aria-disabled','false');
+                        submit.innerHTML = 'Entrar';
+                        submit.style.background = '';
+                    }, 900);
+                }, 1000);
+            });
+
+            // progressive enhancement: remove 'href' default for demo links
+            document.getElementById('forgot').addEventListener('click', (ev) => {
+                ev.preventDefault();
+                alert('Redirigir a recuperación de contraseña (demo).');
+            });
+        })();
+    </script>
+</body>
+</html>
